@@ -1,182 +1,505 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>SR Photography</title>
 
-<link rel="stylesheet" href="style.css">
-
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8f8f8;
+    color:#333;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    background:#111;
+    padding:12px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    height:60px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:#ffd700;
+}
+
+.menu-toggle{
+    display:none;
+    color:white;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.hero{
+    height:100vh;
+    background:url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1600') center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-logo{
+    width:150px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:60px;
+}
+
+.hero p{
+    font-size:20px;
+    margin:15px 0;
+}
+
+.btn{
+    display:inline-block;
+    background:#ffd700;
+    color:#000;
+    padding:12px 30px;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+}
+
+.btn:hover{
+    background:#fff;
+}
+
+section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    font-size:38px;
+}
+
+.about{
+    display:flex;
+    gap:40px;
+    align-items:center;
+}
+
+.about img{
+    width:50%;
+    border-radius:15px;
+}
+
+.about-text{
+    flex:1;
+    font-size:18px;
+}
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.service-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.service-card:hover{
+    transform:translateY(-8px);
+    transition:.3s;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.location{
+    text-align:center;
+}
+
+.location p{
+    margin-bottom:20px;
+    font-size:18px;
+}
+
+.reviews-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.review-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.review-card h3{
+    color:#ffb400;
+    margin-bottom:10px;
+}
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    margin:15px 0;
+    font-size:18px;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.whatsapp{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#25D366;
+    color:white;
+    width:60px;
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    text-decoration:none;
+    font-size:28px;
+}
+
+@media(max-width:768px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    nav{
+        position:absolute;
+        top:85px;
+        right:0;
+        background:#111;
+        width:100%;
+        display:none;
+    }
+
+    nav.active{
+        display:block;
+    }
+
+    nav ul{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    nav ul li{
+        margin:15px 0;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .about{
+        flex-direction:column;
+    }
+
+    .about img{
+        width:100%;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
 <header>
 
-    <img src="sr-logo.png" alt="SR Photography" class="logo">
+<img src="sr-logo.png" alt="SR Photography" class="logo">
 
-    <div class="menu-toggle" id="menu-toggle">
-        ☰
-    </div>
+<div class="menu-toggle" id="menu-toggle">☰</div>
 
-    <nav id="navbar">
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+<nav id="navbar">
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#location">Location</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
 
 </header>
 
 <section class="hero" id="home">
 
-    <div class="hero-content">
+<div class="hero-content">
 
-        <img src="sr-logo.png" alt="SR Photography" class="hero-logo">
+<img src="sr-logo.png" alt="Logo" class="hero-logo">
 
-        <h1>SR Photography</h1>
+<h1>SR Photography</h1>
 
-        <p>
-            Photography • Camera Rentals • Video Editing
-        </p>
+<p>Photography • Camera Rentals • Video Editing</p>
 
-        <a href="#contact" class="btn">
-            Book Now
-        </a>
+<a href="#contact" class="btn">Book Now</a>
 
-    </div>
+</div>
 
 </section>
 
 <section id="about">
 
-    <div class="section-title">
-        <h2>About Us</h2>
-    </div>
+<div class="section-title">
+<h2>About Us</h2>
+</div>
 
-    <div class="about">
+<div class="about">
 
-        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764ce7?w=1200" alt="Photography">
+<img src="https://images.unsplash.com/photo-1502920917128-1aa500764ce7?w=1200">
 
-        <div class="about-text">
+<div class="about-text">
 
-            <p>
-                SR Photography is a professional photography studio specializing in weddings, portraits, events, camera rentals and cinematic video editing.
-            </p>
+<p>
+SR Photography is a professional photography studio specializing in weddings, portraits, events, camera rentals and cinematic video editing.
+</p>
 
-            <br>
+<br>
 
-            <p>
-                We create memories that last forever through creative photography and modern visual storytelling.
-            </p>
+<p>
+We create memories that last forever through creative photography and modern visual storytelling.
+</p>
 
-        </div>
+</div>
 
-    </div>
+</div>
 
 </section>
 
 <section id="services">
 
-    <div class="section-title">
-        <h2>Our Services</h2>
-    </div>
+<div class="section-title">
+<h2>Our Services</h2>
+</div>
 
-    <div class="services-grid">
+<div class="services-grid">
 
-        <div class="service-card">
-            <h3>Wedding Photography</h3>
-            <p>Premium wedding shoots and albums.</p>
-        </div>
+<div class="service-card">
+<h3>Wedding Photography</h3>
+<p>Premium wedding shoots and albums.</p>
+</div>
 
-        <div class="service-card">
-            <h3>Pre-Wedding Shoot</h3>
-            <p>Creative outdoor and cinematic shoots.</p>
-        </div>
+<div class="service-card">
+<h3>Pre-Wedding Shoot</h3>
+<p>Creative outdoor and cinematic shoots.</p>
+</div>
 
-        <div class="service-card">
-            <h3>Portrait Photography</h3>
-            <p>Professional portraits for everyone.</p>
-        </div>
+<div class="service-card">
+<h3>Portrait Photography</h3>
+<p>Professional portraits.</p>
+</div>
 
-        <div class="service-card">
-            <h3>Event Coverage</h3>
-            <p>Birthdays, parties and corporate events.</p>
-        </div>
+<div class="service-card">
+<h3>Event Coverage</h3>
+<p>Birthdays, parties and corporate events.</p>
+</div>
 
-        <div class="service-card">
-            <h3>Camera Rentals</h3>
-            <p>DSLR, Mirrorless, Lenses and Gimbals.</p>
-        </div>
+<div class="service-card">
+<h3>Camera Rentals</h3>
+<p>DSLR, Mirrorless, Lenses and Gimbals.</p>
+</div>
 
-        <div class="service-card">
-            <h3>Video Editing</h3>
-            <p>Reels, YouTube videos and cinematic edits.</p>
-        </div>
+<div class="service-card">
+<h3>Video Editing</h3>
+<p>Reels, YouTube and cinematic edits.</p>
+</div>
 
-    </div>
+</div>
 
 </section>
 
 <section id="portfolio">
 
-    <div class="section-title">
-        <h2>Portfolio</h2>
-    </div>
+<div class="section-title">
+<h2>Portfolio</h2>
+</div>
 
-    <div class="gallery">
+<div class="gallery">
 
-        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200" alt="">
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200" alt="">
-        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1200" alt="">
-        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1200" alt="">
-        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=1200" alt="">
-        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764ce7?w=1200" alt="">
+<img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200">
+<img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200">
+<img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1200">
+<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1200">
+<img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=1200">
+<img src="https://images.unsplash.com/photo-1502920917128-1aa500764ce7?w=1200">
 
-    </div>
+</div>
+
+</section>
+
+<section id="location">
+
+<div class="section-title">
+<h2>Our Location</h2>
+</div>
+
+<div class="location">
+
+<p>📍 Hyderabad, Telangana</p>
+
+<iframe
+src="https://www.google.com/maps?q=Hyderabad,Telangana&output=embed"
+width="100%"
+height="400"
+style="border:0;border-radius:15px;"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+
+</div>
+
+</section>
+
+<section id="reviews">
+
+<div class="section-title">
+<h2>Customer Reviews</h2>
+</div>
+
+<div class="reviews-container">
+
+<div class="review-card">
+<h3>⭐⭐⭐⭐⭐</h3>
+<p>Amazing wedding photography and excellent service.</p>
+<strong>Ravi Kumar</strong>
+</div>
+
+<div class="review-card">
+<h3>⭐⭐⭐⭐⭐</h3>
+<p>Professional video editing and beautiful album design.</p>
+<strong>Priya Reddy</strong>
+</div>
+
+<div class="review-card">
+<h3>⭐⭐⭐⭐⭐</h3>
+<p>Affordable camera rentals and friendly support.</p>
+<strong>Sai Teja</strong>
+</div>
+
+</div>
 
 </section>
 
 <section id="contact">
 
-    <div class="section-title">
-        <h2>Contact Us</h2>
-    </div>
+<div class="section-title">
+<h2>Contact Us</h2>
+</div>
 
-    <div class="contact">
+<div class="contact">
 
-        <p>📞 +91 91545 38396</p>
-        <p>📧 srphotography25@gmail.com</p>
-        <p>📍 Hyderabad, Telangana</p>
+<p>📞 +91 91545 38396</p>
+<p>📧 srphotography25@gmail.com</p>
+<p>📍 Hyderabad, Telangana</p>
 
-        <a href="tel:+919154538396" class="btn">
-            Call Now
-        </a>
+<a href="tel:+919154538396" class="btn">Call Now</a>
 
-    </div>
+</div>
 
 </section>
 
 <footer>
-    © 2026 SR Photography | All Rights Reserved
+© 2026 SR Photography | All Rights Reserved
 </footer>
 
-<a href="https://wa.me/919154538396" target="_blank" class="whatsapp">
-    💬
+<a href="https://wa.me/919154538396" class="whatsapp" target="_blank">
+💬
 </a>
 
 <script>
+
 const menuToggle = document.getElementById("menu-toggle");
 const navbar = document.getElementById("navbar");
 
 menuToggle.addEventListener("click", () => {
-    navbar.classList.toggle("active");
+navbar.classList.toggle("active");
 });
+
 </script>
 
 </body>
 </html>
+```
